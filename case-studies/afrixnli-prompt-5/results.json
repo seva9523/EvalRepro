@@ -1,0 +1,23 @@
+{
+  "direct/test": {
+    "changed": 7200,
+    "errors_after": 0,
+    "reproducible_without_target": 18,
+    "rows": 10800,
+    "semantic_drift": 18
+  },
+  "direct/validation": {
+    "changed": 5400,
+    "errors_after": 0,
+    "reproducible_without_target": 18,
+    "rows": 8100,
+    "semantic_drift": 18
+  },
+  "translate/test": {
+    "changed": 6800,
+    "errors_after": 0,
+    "reproducible_without_target": 17,
+    "rows": 10200,
+    "semantic_drift": 17
+  }
+}
