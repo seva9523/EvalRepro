@@ -203,6 +203,19 @@ The [case study and hash-only evidence](case-studies/harvey-lab-v3-rubric/README
 EvalRepro workflow-validated, not upstream-reviewed or upstream-merged. No Harvey adoption or
 endorsement is claimed.
 
+## External case study: AfriXNLI answer-label swap
+
+An independently submitted comparison by [Lazarus-coder](https://github.com/Lazarus-coder)
+used EvalRepro to compare two pinned LM Evaluation Harness revisions. Across 35 language
+configurations, **14,000 of 21,000 test rows** had changed expected answers even though answer
+counts were unchanged. All 53 language/split comparisons (including the direct validation pool)
+detected semantic drift, while all 53 controls without the target matched. The maintainer-side
+replay reproduced the contributor's aggregate results.
+
+Read the [AfriXNLI case study](case-studies/afrixnli-prompt-5/README.md) and
+[original contribution](https://github.com/seva9523/EvalRepro/issues/62). Status: **fork-validated**;
+no upstream acceptance, adoption, or model-score impact is claimed.
+
 ## Request a reproducibility check
 
 Upgrading a dataset, dependency, task configuration, rubric, schema, or evaluation framework? Give
