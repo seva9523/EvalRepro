@@ -1,0 +1,53 @@
+{
+  "card_schema_version": 1,
+  "id": "lm-eval-afrixnli-prompt-5",
+  "status": "fork-validated",
+  "date": "2026-12-26",
+  "framework": "LM Evaluation Harness",
+  "question": "Can a change to expected-answer mappings be identified when each field distribution is unchanged?",
+  "baseline": {
+    "revision": "65a25f43a712bceced763bcb2a1e31e16936253f",
+    "prompt_version": "1.0"
+  },
+  "candidate": {
+    "revision": "5cd9d0e96ae2fa7d460794634fa90ba8282dc1f1",
+    "prompt_version": "2.0"
+  },
+  "records_compared": 29100,
+  "verdict": "semantic_drift",
+  "evaluations": [
+    {
+      "name": "AfriXNLI direct test",
+      "records": 10800,
+      "changed_targets": 7200
+    },
+    {
+      "name": "AfriXNLI translated test",
+      "records": 10200,
+      "changed_targets": 6800
+    },
+    {
+      "name": "AfriXNLI direct validation pool",
+      "records": 8100,
+      "changed_targets": 5400
+    }
+  ],
+  "evidence": {
+    "contributor": "Lazarus-coder",
+    "submission": "https://github.com/seva9523/EvalRepro/issues/62",
+    "upstream_pr": "https://github.com/EleutherAI/lm-evaluation-harness/pull/5036",
+    "evalrepro_revision": "a8b6683816994fe876d93589b87afac7518c6736",
+    "replay_revision": "961446f2b7ca1bd395fcb6652016c1e7eb0dccaf",
+    "workflow": "https://github.com/Lazarus-coder/lm-evaluation-harness/tree/961446f2b7ca1bd395fcb6652016c1e7eb0dccaf/afrixnli-card",
+    "case_study": "../../case-studies/afrixnli-prompt-5/README.md",
+    "aggregate_result": "../../case-studies/afrixnli-prompt-5/results.json"
+  },
+  "limitations": [
+    "The 21,000 test rows include translations and are not distinct underlying examples.",
+    "The direct validation pool contains 8,100 rows and is separate from the test results.",
+    "No model inference or downstream score measurement was performed.",
+    "Fork validation does not imply upstream approval or adoption."
+  ],
+  "manifest_schema_version": 1,
+  "adapter_contract_version": 1
+}
