@@ -28,6 +28,13 @@ reproducible | order drift | semantic drift
 > records are never written to a manifest, but hashes are not anonymization; review the privacy notes
 > before publishing manifests from sensitive datasets.
 
+## Start here
+
+- **Try EvalRepro:** [PyPI quick start](https://pypi.org/project/evalrepro/) or the [GitHub Marketplace Action](https://github.com/marketplace/actions/evalrepro-compare).
+- **See why it matters:** [The answers stayed balanced. The benchmark changed.](docs/afrixnli-explainer.md) explains the independently submitted AfriXNLI case, including its matched-distribution control and limitations.
+- **Bring your own public comparison:** [Reproducibility Clinic](docs/reproducibility-clinic.md).
+- **Cite the software:** [citation metadata](CITATION.cff).
+
 ## 30-second terminal demo
 
 The recording snapshots two synthetic one-record JSONL evaluations and detects a target change as
