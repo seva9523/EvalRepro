@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvalRepro — Evaluation reproducibility for AI</title>
+<meta name="description" content="Detect silent semantic drift in AI evaluation data, benchmark inputs, and task contracts before it changes your results. Open-source Python CLI and GitHub Action.">
+<meta property="og:title" content="EvalRepro — Can you trust your AI benchmark?">
+<meta property="og:description" content="Detect silent semantic drift in AI evaluation inputs and contracts. Explore reproducible case studies and try an interactive example.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<style>
+:root{color-scheme:dark;--bg:#101719;--surface:#152124;--surface2:#1d2c2e;--ink:#f1f7f4;--muted:#b0c4c1;--line:#344749;--mint:#9ce9c7;--warn:#ffd18a;--radius:18px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--mint);text-underline-offset:4px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:4px}header,main,footer{width:min(1120px,calc(100% - 40px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:21px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{font-size:14px;color:var(--muted);text-decoration:none}.hero{padding:84px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}h1,h2,h3{line-height:1.1;letter-spacing:-.035em;margin:0 0 18px}h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}.hero p{font-size:19px;color:var(--muted);max-width:650px}.eyebrow{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-bottom:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;color:var(--ink)}.primary{background:var(--mint);color:#11221b;border-color:var(--mint)}.panel,.case{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:24px}.terminal{background:#0b1113;border:1px solid var(--line);border-radius:12px;padding:20px;color:#d6e5df;overflow:auto;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.terminal b{color:var(--mint)}.hero .note, .note{font-size:14px;color:var(--muted)}section{padding:56px 0;border-top:1px solid var(--line)}.intro{max-width:780px;color:var(--muted);margin-bottom:30px}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.demo-grid .panel{min-width:0}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:18px 0}select,button{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 13px}button{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}.result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:21px;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.result strong{font:700 18px ui-monospace,monospace;color:var(--mint)}.result[data-status="semantic_drift"] strong,.result[data-status="order_drift"] strong{color:var(--warn)}.result p{margin:4px 0 0;color:var(--muted)}.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.case{display:flex;flex-direction:column}.case .metric{font-size:clamp(30px,4vw,45px);font-weight:800;letter-spacing:-.05em;color:var(--mint);line-height:1.05;margin:12px 0}.case p{color:var(--muted)}.case a{margin-top:auto}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px}.install{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.install code{font-size:14px;overflow-wrap:anywhere}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}.footerlinks{display:flex;gap:18px;flex-wrap:wrap}@media(max-width:760px){.hero,.demo-grid,.case-grid,.bottom{grid-template-columns:1fr}.hero{padding:50px 0;gap:30px}header{align-items:flex-start;flex-direction:column}section{padding:40px 0}.panel,.case{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">EvalRepro</a><nav aria-label="Site navigation"><a href="#demo">Try the demo</a><a href="#evidence">Evidence</a><a href="#install">Install</a><a href="https://github.com/seva9523/EvalRepro">GitHub</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">Open source · Public alpha</div><h1>Know when your benchmark changes.</h1><p>EvalRepro detects silent drift in evaluation inputs, targets, sample order and task contracts — even when dependency upgrades and tests appear to succeed.</p><div class="actions"><a class="btn primary" href="#demo">Try the interactive demo</a><a class="btn" href="https://github.com/seva9523/EvalRepro">View source on GitHub</a></div><p class="note">Apache-2.0 · Python CLI · GitHub Action</p></div>
+<div class="panel"><h3>One comparison, a clear verdict.</h3><div class="terminal" aria-label="Illustrative command and output"><b>$</b> evalrepro compare baseline.json candidate.json<br><br>scope: matched<br>coverage: matched<br>sample order: matched<br>target values: changed<br><br><span style="color:var(--warn)">verdict: semantic_drift</span></div><p class="note">Illustrative output. EvalRepro compares hash-only manifests; it does not run or grade models. Hashes are not anonymisation.</p></div>
+</div>
+<section id="demo"><h2>Try a change to the evaluation contract.</h2><p class="intro">Choose a candidate dataset. The example demonstrates why matching field distributions alone cannot establish that the same answer belongs to the same question.</p><div class="controls"><label for="scenario">Candidate change</label><select id="scenario"><option value="same">No change</option><option value="order">Reorder records</option><option value="swap" selected>Swap expected answers</option><option value="target">Change one answer</option></select></div><div class="demo-grid"><div class="panel"><h3>Baseline</h3><pre id="base"></pre></div><div class="panel"><h3>Candidate</h3><pre id="candidate"></pre></div></div><div class="result" id="result" aria-live="polite"><div><strong id="verdict"></strong><p id="explanation"></p></div><span id="histogram"></span></div><p class="note">This is a browser-only teaching simulation with two synthetic records, not the Python comparator or its manifest schema. No network requests or evaluation data uploads are performed.</p></section>
+<section id="evidence"><h2>Evidence from real benchmark changes</h2><p class="intro">Pinned-revision comparisons, documented limitations and reproducible evidence. These are case studies, not adoption or endorsement claims.</p><div class="case-grid">
+<article class="case"><h3>AfriXNLI · LM Evaluation Harness</h3><div class="metric">14,000 / 21,000</div><p>Test rows had changed expected answers across 35 language configurations, despite unchanged answer counts. Independently submitted by Lazarus-coder; maintainer replay reproduced the aggregates. Rows include translations, not distinct underlying items.</p><p class="note">Fork-validated; no model inference or upstream acceptance claimed.</p><a href="https://github.com/seva9523/EvalRepro/tree/main/case-studies/afrixnli-prompt-5">Read the case study</a></article>
+<article class="case"><h3>Inspect Evals</h3><div class="metric">22,773</div><p>Records across seven complete evaluation datasets matched in tested semantic fields when comparing two pinned dependency versions.</p><p class="note">Fork-validated; not evidence of universal compatibility or identical model scores.</p><a href="https://github.com/seva9523/EvalRepro/blob/main/case-studies/inspect-datasets-5.md">Read the case study</a></article>
+<article class="case"><h3>Harvey LAB</h3><div class="metric">250 / 250</div><p>Task contracts changed between two pinned firm-knowledge revisions. The comparison isolated drift to input and target.</p><p class="note">EvalRepro workflow-validated; no upstream review or endorsement claimed.</p><a href="https://github.com/seva9523/EvalRepro/tree/main/case-studies/harvey-lab-v3-rubric">Read the case study</a></article>
+</div></section>
+<section id="install"><div class="bottom"><div><h2>Integrate into your workflow</h2><p class="muted">Install the published public alpha, use the CLI to create two manifests and compare them, or add the comparison to GitHub Actions.</p><div class="terminal install"><code id="install-code">python -m pip install "evalrepro==0.1.0a2"</code><button id="copy" type="button">Copy</button></div><p id="copy-status" aria-live="polite" class="note"></p><div class="actions"><a class="btn primary" href="https://pypi.org/project/evalrepro/">PyPI package</a><a class="btn" href="https://github.com/marketplace/actions/evalrepro-compare">GitHub Action</a></div></div><div class="panel"><h3>Have an evaluation you're changing?</h3><p class="muted">Submit two exact public revisions, the suspected drift risk and a reproducible source. The Reproducibility Clinic can review suitable cases and document the comparative evidence. No confidential records, credentials or sensitive manifests.</p><a class="btn primary" href="https://github.com/seva9523/EvalRepro/issues/new/choose">Request a reproducibility check</a><p><a href="https://github.com/seva9523/EvalRepro/blob/main/docs/reproducibility-clinic.md">Read the clinic scope</a></p></div></div></section>
+</main><footer><p>EvalRepro · Created and maintained by Sevinj Ahmadova and open-source contributors.</p><div class="footerlinks"><a href="https://github.com/seva9523/EvalRepro">Repository</a><a href="https://github.com/seva9523/EvalRepro/blob/main/CITATION.cff">Cite</a><a href="https://github.com/seva9523/EvalRepro/blob/main/docs/privacy.md">Privacy notes</a><a href="https://github.com/seva9523/EvalRepro/blob/main/CONTRIBUTING.md">Contribute</a></div></footer>
+<script>
+"use strict";
+const base=[{id:"1",input:"2 + 2",target:"4"},{id:"2",input:"3 + 3",target:"6"}];
+const json=x=>JSON.stringify(x);
+const same=(a,b)=>json(a)===json(b);
+const sorted=x=>x.map(json).sort();
+const hist=x=>x.map(r=>r.target).sort();
+const show=x=>x.map(r=>json(r)).join("\n");
+function render(){
+ const mode=document.getElementById("scenario").value;
+ let candidate=base.map(r=>({...r}));
+ if(mode==="order")candidate.reverse();
+ if(mode==="swap"){[candidate[0].target,candidate[1].target]=[candidate[1].target,candidate[0].target];}
+ if(mode==="target")candidate[0].target="5";
+ const verdict=same(base,candidate)?"reproducible":same(sorted(base),sorted(candidate))?"order_drift":"semantic_drift";
+ const explanations={reproducible:"All synthetic records match in order and content.",order_drift:"The same records remain, but their order changed.",semantic_drift:"The contents of at least one record changed."};
+ document.getElementById("base").textContent=show(base);
+ document.getElementById("candidate").textContent=show(candidate);
+ document.getElementById("verdict").textContent=verdict;
+ document.getElementById("result").dataset.status=verdict;
+ document.getElementById("explanation").textContent=explanations[verdict];
+ document.getElementById("histogram").textContent="Answer counts: "+(same(hist(base),hist(candidate))?"matched":"changed");
+}
+document.getElementById("scenario").addEventListener("change",render);
+render();
+document.getElementById("copy").addEventListener("click",async()=>{
+ const status=document.getElementById("copy-status");
+ try{await navigator.clipboard.writeText(document.getElementById("install-code").textContent);status.textContent="Install command copied.";}catch{status.textContent="Clipboard unavailable. Select and copy the command manually.";}
+});
+</script>
+</body>
+</html>
