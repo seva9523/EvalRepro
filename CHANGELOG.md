@@ -5,18 +5,29 @@ uses semantic versioning once the manifest and adapter contracts reach stability
 
 ## [Unreleased]
 
+## [0.1.0a3]
+
 ### Added
+
+- Optional Hugging Face adapter for caller-supplied, non-streaming `datasets.Dataset` objects, with explicit field mapping, provenance and fail-closed feature validation (Python API only; tested with Python 3.11 and 3.12).
+- Independently submitted AfriXNLI case study and matched-distribution control; no model inference or upstream adoption is claimed.
+- Public project website with synthetic browser demo, contributor intake clinic, replayable terminal demo, and first public design-partner case study.
+- Pinned consumer Action smoke test, additional path portability fixtures and offline adapter/CLI regression tests.
 
 - Opt-in Harvey LAB firm-knowledge pinned-revision case study with hash-only manifests, stable
   machine-readable evidence, aggregate document/task counts, and a least-privilege validation
   workflow.
+
+### Fixed
+
+- JSONL input errors for invalid UTF-8 now surface as user-facing adapter errors.
 
 ### Validation
 
 - Consecutive Harvey LAB revisions `55510f0e...` and `60071cc4...`: 250 complete task contracts
   over the same 9,288-file, 520,597,269-byte DMS corpus; 250 changed task contracts; semantic drift
   isolated to `input` and `target`.
-- Python 3.11, 3.12, and 3.13 CI with 77 network-free tests.
+- Core CI on Python 3.11, 3.12 and 3.13; Hugging Face extra CI on Python 3.11 and 3.12.
 
 ## [0.1.0a2] - 2026-08-10
 
@@ -62,5 +73,6 @@ uses semantic versioning once the manifest and adapter contracts reach stability
 - 54 offline tests and 96.22% branch coverage after the first external contribution.
 - Source distribution and wheel builds.
 
+[0.1.0a3]: https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a3
 [0.1.0a2]: https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a2
 [0.1.0a1]: https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a1

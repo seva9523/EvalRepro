@@ -4,10 +4,10 @@ The `huggingface_dataset_source` adapter maps an already-loaded, non-streaming `
 
 ## Installation, Support Range & Responsibility
 
-Install the optional dependency extra:
+Available in public alpha v0.1.0a3. Install the optional dependency extra:
 
 ```bash
-pip install "evalrepro[huggingface]"
+python -m pip install "evalrepro[huggingface]==0.1.0a3"
 ```
 
 **Validated Support Evidence:**
