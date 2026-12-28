@@ -195,8 +195,7 @@ EvalRepro grew out of a dependency investigation for `UKGovernmentBEIS/inspect_e
 fork-side matrix compared Hugging Face `datasets==4.8.5` and `datasets==5.0.1` across seven complete
 Inspect datasets and **22,773 records**. The tested sample membership, ordering, inputs, targets,
 choices, metadata, types, task scope, and provenance matched exactly. The case study is documented in
-[`case-studies/inspect-datasets-5.md`](case-studies/inspect-datasets-5.md). Its status is explicitly
-recorded as **fork-validated**, not upstream-accepted.
+[`case-studies/inspect-datasets-5.md`](case-studies/inspect-datasets-5.md). An upstream maintainer later [acknowledged the analysis in the dependency tracking issue](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2049#issuecomment-6062731968). The tooling PR was closed without merge; this is evidence of the investigation's usefulness, not adoption of EvalRepro or confirmation of unchanged model scores.
 
 ## Harvey LAB pinned-revision case study
 
