@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalrepro"
-version = "0.1.0a2"
+version = "0.1.0a3"
 description = "Detect semantic drift in AI evaluation inputs and contracts"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -51,7 +51,7 @@ huggingface = [
 evalrepro = "evalrepro.cli:entrypoint"
 
 [project.urls]
-Homepage = "https://github.com/seva9523/EvalRepro"
+Homepage = "https://seva9523.github.io/EvalRepro/"
 Documentation = "https://github.com/seva9523/EvalRepro#readme"
 Issues = "https://github.com/seva9523/EvalRepro/issues"
 Source = "https://github.com/seva9523/EvalRepro"

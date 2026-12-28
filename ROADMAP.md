@@ -16,7 +16,7 @@
 
 ## v0.2 — adapter ecosystem
 
-- [ ] Hugging Face Datasets adapter
+- [x] Hugging Face Datasets adapter (initial Python API: caller-supplied non-streaming datasets; not a CLI downloader)
 - [ ] lm-evaluation-harness adapter
 - [ ] Promptfoo export adapter
 - [ ] Adapter contract conformance tests

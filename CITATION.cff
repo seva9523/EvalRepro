@@ -6,11 +6,10 @@ authors:
   - family-names: "Ahmadova"
     given-names: "Sevinj"
 repository-code: "https://github.com/seva9523/EvalRepro"
-repository-artifact: "https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a2"
+repository-artifact: "https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a3"
 url: "https://seva9523.github.io/EvalRepro/"
 license: "Apache-2.0"
-version: "0.1.0a2"
-date-released: "2026-08-11"
+version: "0.1.0a3"
 keywords:
   - AI evaluation
   - reproducibility

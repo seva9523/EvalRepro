@@ -88,21 +88,30 @@ asciinema play docs/terminal-demo.cast
 Install the public alpha from PyPI:
 
 ```bash
-python -m pip install "evalrepro==0.1.0a2"
+python -m pip install --pre "evalrepro"
 ```
 
 For the optional Inspect adapter:
 
 ```bash
-python -m pip install "evalrepro[inspect]==0.1.0a2"
+python -m pip install --pre "evalrepro[inspect]"
 ```
 
-To install the same immutable release directly from source:
+To install a specific immutable release directly from source (for example, the earlier public alpha v0.1.0a2):
 
 ```bash
 python -m pip install \
   "evalrepro @ git+https://github.com/seva9523/EvalRepro.git@v0.1.0a2"
 ```
+
+For Hugging Face `datasets.Dataset` objects, the optional Python API is available from v0.1.0a3.
+Install the extra under Python 3.11 or 3.12:
+
+```bash
+python -m pip install "evalrepro[huggingface]==0.1.0a3"
+```
+
+See the [Hugging Face adapter guide](docs/design/huggingface-adapter.md) for a synthetic, offline example, selected-column mapping and supported feature types. The API does not download datasets or expose a CLI snapshot command; the caller loads the dataset and supplies it to EvalRepro.
 
 ## Quick start: JSONL
 
@@ -238,6 +247,7 @@ an optional integration proposal.
 - Generic JSON Lines
 - Inspect AI / Inspect Evals (optional extra)
 - Harvey LAB task contracts from a local checkout
+- Hugging Face Datasets: caller-supplied, non-streaming `Dataset` (optional extra; Python API)
 - Framework-neutral `SnapshotSource` API for custom adapters
 
 Planned adapters are tracked in the [roadmap](ROADMAP.md). The most useful contributions are adapters

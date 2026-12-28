@@ -79,9 +79,34 @@ jobs:
       - name: Verify committed stable summary
         shell: bash
         run: |
-          diff -u \
-            case-studies/awesome-agentic-engineering-v0-16/results/summary.json \
-            "$CASE_OUTPUT/summary.json"
+          # Preserve the historical evidence and verify only the runtime version
+          # against the package actually installed by this workflow.
+          python - <<'PY'
+          import difflib
+          import json
+          import os
+          from pathlib import Path
+          from evalrepro import __version__
+
+          baseline = Path("case-studies/awesome-agentic-engineering-v0-16/results/summary.json")
+          actual = Path(os.environ["CASE_OUTPUT"]) / "summary.json"
+          expected = json.loads(baseline.read_text())
+          observed = json.loads(actual.read_text())
+          if observed["evalrepro"]["version"] != __version__:
+              raise SystemExit("Case study did not record the installed EvalRepro version")
+          expected["evalrepro"]["version"] = __version__
+          expected_text = json.dumps(expected, indent=2, sort_keys=True) + "\n"
+          actual_text = json.dumps(observed, indent=2, sort_keys=True) + "\n"
+          if expected != observed:
+              print("".join(difflib.unified_diff(
+                  expected_text.splitlines(keepends=True),
+                  actual_text.splitlines(keepends=True),
+                  fromfile="historical evidence (version adjusted for replay)",
+                  tofile="current replay",
+              )))
+              raise SystemExit("Case-study evidence changed beyond the package version")
+          print("Verified all historical evidence fields and current package version.")
+          PY
 
       - name: Upload hash-only evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
