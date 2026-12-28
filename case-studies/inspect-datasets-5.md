@@ -1,6 +1,6 @@
 # Inspect Evals: `datasets` 4.8.5 → 5.0.1
 
-**Status:** upstream draft PR open and under review; not yet accepted or merged.
+**Status (verified 2026-12-28):** fork-validated empirical evidence acknowledged by an upstream maintainer; tooling PR closed without merge on 2026-10-08. No EvalRepro adoption claimed.
 
 ## Question
 
@@ -33,7 +33,7 @@ source provenance. Focused tests and a mock-model smoke run supplemented the dat
 - Repository quality gate, Ruff, and mypy passed in the fork-side validation workflow.
 - After automated review feedback, the tool was documented in `tools/README.md`, its tests were moved
   to `tests/tools/`, and the investigation-only root note was removed.
-- The current upstream PR head passed focused Ruff, mypy, 17 tests, Markdown checks, and the full
+- The final upstream PR head passed focused Ruff, mypy, 17 tests, Markdown checks, and the full
   repository `make check` gate in a fork-side verification workflow.
 - No explicit `streaming=True` use was found under Inspect Evals source/package paths; this matters
   because Datasets 5 changed streaming shuffle behaviour.
@@ -42,14 +42,13 @@ source provenance. Focused tests and a mock-model smoke run supplemented the dat
 ## Evidence
 
 - Upstream tracking issue: https://github.com/UKGovernmentBEIS/inspect_evals/issues/2049
-- Upstream draft PR: https://github.com/UKGovernmentBEIS/inspect_evals/pull/2113
+- Upstream tooling PR (closed without merge): https://github.com/UKGovernmentBEIS/inspect_evals/pull/2113
 - Contribution branch: https://github.com/seva9523/inspect_evals/tree/investigate/datasets-5-reproducibility
 - Fork-side validation PR: https://github.com/seva9523/inspect_evals/pull/1
 - Full-matrix contribution revision: `3d9d1afdad953523b5869463456494761f2d06ae`
-- Current upstream PR head after convention fixes: `868c78821687c73e97175e4549100affefa99f76`
+- Final upstream PR head after convention fixes: `868c78821687c73e97175e4549100affefa99f76`
 
-The upstream PR remains a draft. An open draft PR and automated review are not evidence of maintainer
-acceptance. This status must be updated only after a human upstream review or merge.
+On 8 October 2026, an upstream maintainer [acknowledged the empirical findings](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2113#issuecomment-6062650528) but closed the tooling PR because hosting the analysis script was outside the project's direction. In the [dependency tracking issue](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2049#issuecomment-6062731968), the maintainer indicated that the analysis supported proceeding without evaluation-version bumps. As verified on 28 December 2026, the original dependency bump PR [#2033](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2033) remains closed without merge. The investigation informed an upstream decision; the tool itself was not merged, adopted, or endorsed.
 
 ## Interpretation
 
