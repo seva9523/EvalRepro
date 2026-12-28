@@ -34,7 +34,7 @@ reproducible | order drift | semantic drift
 - **Try EvalRepro:** [PyPI quick start](https://pypi.org/project/evalrepro/) or the [GitHub Marketplace Action](https://github.com/marketplace/actions/evalrepro-compare).
 - **See why it matters:** [The answers stayed balanced. The benchmark changed.](https://github.com/seva9523/EvalRepro/blob/main/docs/afrixnli-explainer.md) explains the independently submitted AfriXNLI case, including its matched-distribution control and limitations.
 - **Bring your own public comparison:** [Reproducibility Clinic](https://github.com/seva9523/EvalRepro/blob/main/docs/reproducibility-clinic.md).
-- **Cite the software:** [citation metadata](https://github.com/seva9523/EvalRepro/blob/main/CITATION.cff).
+- **Cite the software:** [Zenodo DOI for v0.1.0a3](https://doi.org/10.5281/zenodo.25717718) · [all versions](https://doi.org/10.5281/zenodo.25717717) · [citation metadata](https://github.com/seva9523/EvalRepro/blob/main/CITATION.cff).
 
 ## 30-second terminal demo
 
