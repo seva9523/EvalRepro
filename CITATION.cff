@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Cite this published version if you used it. For unreleased features, also identify the exact source commit used."
-title: "EvalRepro"
+title: "EvalRepro: Evaluation Reproducibility for AI"
 type: software
 authors:
   - family-names: "Ahmadova"
@@ -10,6 +10,8 @@ repository-artifact: "https://github.com/seva9523/EvalRepro/releases/tag/v0.1.0a
 url: "https://seva9523.github.io/EvalRepro/"
 license: "Apache-2.0"
 version: "0.1.0a3"
+date-released: 2026-12-28
+doi: "10.5281/zenodo.25717718"
 keywords:
   - AI evaluation
   - reproducibility
